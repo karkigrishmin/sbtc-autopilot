@@ -1,7 +1,10 @@
 import type { Metadata } from 'next';
 import { Inter } from 'next/font/google';
+
 import './globals.css';
 import { siteConfig } from '@/config/site';
+import { WalletProvider } from '@/components/providers/wallet-provider';
+import { Toaster } from '@/components/ui/toaster';
 
 const inter = Inter({ subsets: ['latin'] });
 
@@ -11,15 +14,7 @@ export const metadata: Metadata = {
     template: `%s | ${siteConfig.name}`,
   },
   description: siteConfig.description,
-  keywords: [
-    'Bitcoin',
-    'sBTC',
-    'Stacks',
-    'DeFi',
-    'Portfolio',
-    'AI',
-    'Crypto',
-  ],
+  keywords: ['Bitcoin', 'sBTC', 'Stacks', 'DeFi', 'Portfolio', 'AI', 'Crypto'],
   authors: [
     {
       name: 'sBTC Autopilot Team',
@@ -57,7 +52,12 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" suppressHydrationWarning>
-      <body className={inter.className}>{children}</body>
+      <body className={inter.className}>
+        <WalletProvider>
+          {children}
+          <Toaster />
+        </WalletProvider>
+      </body>
     </html>
   );
 }

@@ -15,7 +15,7 @@ export function AnimatedCounter({
   decimals = 2,
   className,
 }: AnimatedCounterProps) {
-  const [isInView, setIsInView] = useState(false);
+  const [isInView, setIsInView] = useState(true);
   const ref = useRef<HTMLSpanElement>(null);
 
   const spring = useSpring(0, {

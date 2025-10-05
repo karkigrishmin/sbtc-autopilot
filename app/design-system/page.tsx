@@ -1,5 +1,8 @@
+'use client';
+
 import { Activity, DollarSign, TrendingUp, Users, Package } from 'lucide-react';
 
+import { Header } from '@/components/layout/header';
 import { Container } from '@/components/layout/container';
 import { Section } from '@/components/layout/section';
 import { H1, H2, H3, P, Lead, Muted } from '@/components/ui/typography';
@@ -24,6 +27,7 @@ import { Separator } from '@/components/ui/separator';
 export default function DesignSystemPage() {
   return (
     <div className="min-h-screen">
+      <Header />
       <Section spacing="lg">
         <Container>
           <div className="mb-12 space-y-4">

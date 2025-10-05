@@ -2,11 +2,11 @@
 
 import { useState } from 'react';
 import Link from 'next/link';
-import { Menu, X, Wallet } from 'lucide-react';
+import { Menu, X } from 'lucide-react';
 
 import { cn } from '@/lib/utils/cn';
-import { Button } from '@/components/ui/button';
 import { Container } from '@/components/layout/container';
+import { WalletConnectButton } from '@/components/wallet/wallet-connect-button';
 import type { HeaderProps } from '@/lib/types/components';
 
 const navigation = [
@@ -55,10 +55,7 @@ export function Header({ sticky = true, className }: HeaderProps) {
 
           {/* Wallet Button */}
           <div className="hidden items-center gap-4 md:flex">
-            <Button variant="outline" size="sm">
-              <Wallet className="mr-2 h-4 w-4" />
-              Connect Wallet
-            </Button>
+            <WalletConnectButton variant="outline" size="sm" />
           </div>
 
           {/* Mobile Menu Button */}
@@ -90,10 +87,11 @@ export function Header({ sticky = true, className }: HeaderProps) {
               </Link>
             ))}
             <div className="px-3 pt-4">
-              <Button variant="outline" size="sm" className="w-full">
-                <Wallet className="mr-2 h-4 w-4" />
-                Connect Wallet
-              </Button>
+              <WalletConnectButton
+                variant="outline"
+                size="sm"
+                className="w-full"
+              />
             </div>
           </div>
         )}

@@ -1,0 +1,10 @@
+#!/usr/bin/env sh
+. "$(dirname -- "$0")/_/husky.sh"
+
+echo "🧪 Running tests before push..."
+pnpm test run || {
+  echo "❌ Tests failed. Push aborted."
+  exit 1
+}
+
+echo "✅ All tests passed!"
