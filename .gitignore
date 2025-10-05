@@ -40,3 +40,5 @@ next-env.d.ts
 # Project documentation (local only)
 .clinerules
 HANDOFF.md
+SESSION_HANDOFF_*.md
+TESTING_AND_CI_SETUP.md

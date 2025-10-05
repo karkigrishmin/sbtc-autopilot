@@ -4,9 +4,9 @@ updates:
   - package-ecosystem: 'npm'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
       day: 'monday'
-    open-pull-requests-limit: 10
+    open-pull-requests-limit: 5
     commit-message:
       prefix: 'chore'
       include: 'scope'
@@ -17,12 +17,28 @@ updates:
       - 'grishmin'
     assignees:
       - 'grishmin'
+    # Ignore major version updates during active development
+    ignore:
+      - dependency-name: 'vitest'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@vitest/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'zod'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'date-fns'
+        update-types: ['version-update:semver-major']
+      - dependency-name: '@stacks/*'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'sonner'
+        update-types: ['version-update:semver-major']
+      - dependency-name: 'framer-motion'
+        update-types: ['version-update:semver-major']
 
   # Enable version updates for GitHub Actions
   - package-ecosystem: 'github-actions'
     directory: '/'
     schedule:
-      interval: 'weekly'
+      interval: 'monthly'
       day: 'monday'
     commit-message:
       prefix: 'ci'
