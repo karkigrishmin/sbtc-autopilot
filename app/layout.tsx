@@ -3,6 +3,7 @@ import { Inter } from 'next/font/google';
 
 import './globals.css';
 import { siteConfig } from '@/config/site';
+import { QueryProvider } from '@/lib/providers/query-provider';
 import { WalletProvider } from '@/components/providers/wallet-provider';
 import { Toaster } from '@/components/ui/toaster';
 
@@ -53,10 +54,12 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={inter.className}>
-        <WalletProvider>
-          {children}
-          <Toaster />
-        </WalletProvider>
+        <QueryProvider>
+          <WalletProvider>
+            {children}
+            <Toaster />
+          </WalletProvider>
+        </QueryProvider>
       </body>
     </html>
   );

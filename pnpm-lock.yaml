@@ -115,6 +115,9 @@ devDependencies:
   '@commitlint/config-conventional':
     specifier: ^20.0.0
     version: 20.0.0
+  '@stacks/network':
+    specifier: ^7.2.0
+    version: 7.2.0
   '@testing-library/jest-dom':
     specifier: ^6.4.0
     version: 6.9.1
@@ -3317,7 +3320,6 @@ packages:
       {
         integrity: sha512-+RSecHdkxOtswmE4tDDoZlYEuULpnTQVeDIG5eZ32opK8cFxf4EugAcK9CsIsHx/Se1yTEaQ21WGATmJGK84lQ==,
       }
-    dev: false
 
   /@stacks/connect-ui@6.6.0:
     resolution:
@@ -3385,7 +3387,6 @@ packages:
       cross-fetch: 3.2.0
     transitivePeerDependencies:
       - encoding
-    dev: false
 
   /@stacks/profile@7.2.0:
     resolution:
@@ -5174,7 +5175,6 @@ packages:
       node-fetch: 2.7.0
     transitivePeerDependencies:
       - encoding
-    dev: false
 
   /cross-spawn@7.0.6:
     resolution:
@@ -8311,7 +8311,6 @@ packages:
         optional: true
     dependencies:
       whatwg-url: 5.0.0
-    dev: false
 
   /node-releases@2.0.23:
     resolution:
@@ -10168,7 +10167,6 @@ packages:
       {
         integrity: sha512-N3WMsuqV66lT30CrXNbEjx4GEwlow3v6rr4mCcv6prnfwhS01rkgyFdjPNBYd9br7LpXV1+Emh01fHnq2Gdgrw==,
       }
-    dev: false
 
   /tr46@6.0.0:
     resolution:
@@ -10701,7 +10699,6 @@ packages:
       {
         integrity: sha512-2JAn3z8AR6rjK8Sm8orRC0h/bcl/DqL7tRPdGZ4I1CjdF+EaMLmYxBHyXuKL849eucPFhvBoxMsflfOb8kxaeQ==,
       }
-    dev: false
 
   /webidl-conversions@8.0.0:
     resolution:
@@ -10756,7 +10753,6 @@ packages:
     dependencies:
       tr46: 0.0.3
       webidl-conversions: 3.0.1
-    dev: false
 
   /which-boxed-primitive@1.1.1:
     resolution:
