@@ -29,6 +29,7 @@ import { PortfolioChart } from '@/components/dashboard/portfolio-chart';
 import { QuickActions } from '@/components/dashboard/quick-actions';
 import { ProtocolsOverview } from '@/components/dashboard/protocols-overview';
 import { AIAgentPanel } from '@/components/dashboard/ai-agent-panel';
+import { DemoModeToggle } from '@/components/dashboard/demo-mode-toggle';
 import { formatUSD, formatAPY } from '@/lib/utils/portfolio';
 
 const containerVariants = {
@@ -143,6 +144,8 @@ export default function DashboardPage() {
 
   return (
     <div className="container mx-auto space-y-6 p-6">
+      <DemoModeToggle />
+
       {/* Header */}
       <div className="flex items-center justify-between">
         <div>
@@ -222,7 +225,7 @@ export default function DashboardPage() {
         {/* Right Column - 1/3 width */}
         <div className="space-y-6">
           {/* AI Agent Panel */}
-          <AIAgentPanel portfolio={portfolio} latestDecision={latestDecision} />
+          <AIAgentPanel portfolio={portfolio} />
 
           {/* Quick Actions */}
           <QuickActions portfolio={portfolio} latestDecision={latestDecision} />
