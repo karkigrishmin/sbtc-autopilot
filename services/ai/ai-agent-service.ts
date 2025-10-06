@@ -42,18 +42,25 @@ When analyzing:
 Always respond in valid JSON format when making decisions.`;
 
 export class AIAgentService {
-  private client: Anthropic;
+  private client: Anthropic | null = null;
 
-  constructor() {
-    const apiKey = process.env.ANTHROPIC_API_KEY;
+  /**
+   * Get or create Anthropic client (lazy initialization)
+   */
+  private getClient(): Anthropic {
+    if (!this.client) {
+      const apiKey = process.env.ANTHROPIC_API_KEY;
 
-    if (!apiKey) {
-      throw new Error('ANTHROPIC_API_KEY is not set');
+      if (!apiKey) {
+        throw new Error('ANTHROPIC_API_KEY is not set');
+      }
+
+      this.client = new Anthropic({
+        apiKey,
+      });
     }
 
-    this.client = new Anthropic({
-      apiKey,
-    });
+    return this.client;
   }
 
   /**
@@ -63,7 +70,7 @@ export class AIAgentService {
     try {
       const prompt = this.buildAnalysisPrompt(context);
 
-      const response = await this.client.messages.create({
+      const response = await this.getClient().messages.create({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 4096,
         temperature: 0.3, // Lower temperature for more consistent analysis
@@ -309,7 +316,7 @@ Answer the user's question clearly and helpfully.`;
         })),
       ];
 
-      const response = await this.client.messages.create({
+      const response = await this.getClient().messages.create({
         model: 'claude-sonnet-4-20250514',
         max_tokens: 2048,
         temperature: 0.7, // Higher temperature for more natural conversation
