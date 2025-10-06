@@ -48,9 +48,10 @@ export class BlockchainService {
    */
   async getSBTCBalance(address: string): Promise<string> {
     try {
+      const contract = SBTC_CONTRACT[this.network];
       const balance = await this.callReadOnly<number>(
-        SBTC_CONTRACT.address,
-        SBTC_CONTRACT.name,
+        contract.address,
+        contract.name,
         'get-balance',
         [principalCV(address)]
       );
@@ -127,5 +128,6 @@ export class BlockchainService {
   }
 }
 
-// Export singleton instance
-export const blockchainService = new BlockchainService();
+// Export singleton instance - initialize with mainnet by default
+// Network can be changed via setNetwork() method
+export const blockchainService = new BlockchainService('mainnet');
