@@ -4,18 +4,22 @@ import type {
   ProtocolAPY,
   RiskLevel,
   ProtocolId,
+  Network,
 } from '@/lib/types/portfolio';
-import { PROTOCOLS, PROTOCOL_IDS } from '@/lib/constants/protocols';
+import { getProtocol, PROTOCOL_IDS } from '@/lib/constants/protocols';
 
 export class PortfolioService {
   /**
    * Fetch complete portfolio for a user
    */
-  async getPortfolio(address: string): Promise<Portfolio> {
+  async getPortfolio(
+    address: string,
+    network: Network = 'mainnet'
+  ): Promise<Portfolio> {
     try {
       // Fetch positions from all protocols in parallel
       const positionsPromises = PROTOCOL_IDS.map((protocolId) =>
-        this.getPositionForProtocol(address, protocolId)
+        this.getPositionForProtocol(address, protocolId, network)
       );
 
       const positionResults = await Promise.allSettled(positionsPromises);
@@ -114,9 +118,10 @@ export class PortfolioService {
    */
   private async getPositionForProtocol(
     address: string,
-    protocolId: ProtocolId
+    protocolId: ProtocolId,
+    network: Network = 'mainnet'
   ): Promise<Position | null> {
-    const protocol = PROTOCOLS[protocolId];
+    const protocol = getProtocol(protocolId, network);
 
     try {
       // FOR HACKATHON: Using mock data
@@ -206,9 +211,13 @@ export class PortfolioService {
   /**
    * Get current APYs for all protocols
    */
-  async getAllProtocolAPYs(): Promise<ProtocolAPY[]> {
+  async getAllProtocolAPYs(
+    // eslint-disable-next-line @typescript-eslint/no-unused-vars
+    _network: Network = 'mainnet'
+  ): Promise<ProtocolAPY[]> {
     // FOR HACKATHON: Mock data
     // In production: Fetch from each protocol's API
+    // TODO: Use _network parameter when fetching real protocol data
 
     return PROTOCOL_IDS.map((id) => ({
       protocol: id,
@@ -222,8 +231,11 @@ export class PortfolioService {
   /**
    * Get available opportunities (protocols with better APY)
    */
-  async getOpportunities(currentPortfolio: Portfolio): Promise<ProtocolAPY[]> {
-    const allAPYs = await this.getAllProtocolAPYs();
+  async getOpportunities(
+    currentPortfolio: Portfolio,
+    network: Network = 'mainnet'
+  ): Promise<ProtocolAPY[]> {
+    const allAPYs = await this.getAllProtocolAPYs(network);
     const currentAPY = currentPortfolio.summary.weightedAverageAPY;
 
     // Return protocols with higher APY than current

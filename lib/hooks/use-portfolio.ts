@@ -1,5 +1,6 @@
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { portfolioService } from '@/services/portfolio/portfolio-service';
+import { useWalletStore } from '@/stores/wallet-store';
 
 const PORTFOLIO_QUERY_KEY = 'portfolio';
 const APYS_QUERY_KEY = 'protocol-apys';
@@ -9,13 +10,15 @@ const OPPORTUNITIES_QUERY_KEY = 'opportunities';
  * Hook to fetch user portfolio
  */
 export function usePortfolio(address: string | null) {
+  const network = useWalletStore((state) => state.network);
+
   return useQuery({
-    queryKey: [PORTFOLIO_QUERY_KEY, address],
+    queryKey: [PORTFOLIO_QUERY_KEY, address, network],
     queryFn: () => {
       if (!address) {
         throw new Error('No address provided');
       }
-      return portfolioService.getPortfolio(address);
+      return portfolioService.getPortfolio(address, network);
     },
     enabled: !!address,
     staleTime: 30 * 1000, // 30 seconds
@@ -28,9 +31,11 @@ export function usePortfolio(address: string | null) {
  * Hook to fetch protocol APYs
  */
 export function useProtocolAPYs() {
+  const network = useWalletStore((state) => state.network);
+
   return useQuery({
-    queryKey: [APYS_QUERY_KEY],
-    queryFn: () => portfolioService.getAllProtocolAPYs(),
+    queryKey: [APYS_QUERY_KEY, network],
+    queryFn: () => portfolioService.getAllProtocolAPYs(network),
     staleTime: 5 * 60 * 1000, // 5 minutes
     refetchInterval: 5 * 60 * 1000,
   });
@@ -51,15 +56,16 @@ export function useRefreshPortfolio() {
  * Hook to get opportunities
  */
 export function useOpportunities(address: string | null) {
+  const network = useWalletStore((state) => state.network);
   const { data: portfolio } = usePortfolio(address);
 
   return useQuery({
-    queryKey: [OPPORTUNITIES_QUERY_KEY, address],
+    queryKey: [OPPORTUNITIES_QUERY_KEY, address, network],
     queryFn: () => {
       if (!portfolio) {
         throw new Error('No portfolio data');
       }
-      return portfolioService.getOpportunities(portfolio);
+      return portfolioService.getOpportunities(portfolio, network);
     },
     enabled: !!portfolio,
     staleTime: 5 * 60 * 1000,
