@@ -13,11 +13,11 @@ const statCardVariants = cva('', {
   variants: {
     variant: {
       default: 'border-border',
-      success: 'border-green-500/20 bg-green-500/5',
-      warning: 'border-yellow-500/20 bg-yellow-500/5',
-      danger: 'border-red-500/20 bg-red-500/5',
-      info: 'border-blue-500/20 bg-blue-500/5',
-      primary: 'border-bitcoin-500/20 bg-bitcoin-500/5',
+      success: 'border-green-500/20 bg-green-500/5 dark:bg-green-500/10',
+      warning: 'border-yellow-500/20 bg-yellow-500/5 dark:bg-yellow-500/10',
+      danger: 'border-red-500/20 bg-red-500/5 dark:bg-red-500/10',
+      info: 'border-blue-500/20 bg-blue-500/5 dark:bg-blue-500/10',
+      primary: 'border-bitcoin-500/20 bg-bitcoin-500/5 dark:bg-bitcoin-500/10',
     },
   },
   defaultVariants: {

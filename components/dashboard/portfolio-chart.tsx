@@ -1,5 +1,6 @@
 'use client';
 
+import { useTheme } from 'next-themes';
 import {
   PieChart,
   Pie,
@@ -16,12 +17,20 @@ interface PortfolioChartProps {
   portfolio: Portfolio;
 }
 
-const PROTOCOL_COLORS: Record<ProtocolId, string> = {
+const PROTOCOL_COLORS_LIGHT: Record<ProtocolId, string> = {
   zest: '#8B5CF6',
   alex: '#F97316',
   bitflow: '#3B82F6',
   velar: '#EC4899',
   hermetica: '#10B981',
+};
+
+const PROTOCOL_COLORS_DARK: Record<ProtocolId, string> = {
+  zest: '#A78BFA',
+  alex: '#FB923C',
+  bitflow: '#60A5FA',
+  velar: '#F0ABFC',
+  hermetica: '#34D399',
 };
 
 const PROTOCOL_NAMES: Record<ProtocolId, string> = {
@@ -33,6 +42,12 @@ const PROTOCOL_NAMES: Record<ProtocolId, string> = {
 };
 
 export function PortfolioChart({ portfolio }: PortfolioChartProps) {
+  const { theme } = useTheme();
+
+  // Get protocol colors based on theme
+  const PROTOCOL_COLORS =
+    theme === 'dark' ? PROTOCOL_COLORS_DARK : PROTOCOL_COLORS_LIGHT;
+
   // Prepare chart data
   const chartData = Object.entries(portfolio.breakdown.byProtocol).map(
     ([protocol, value]) => ({
@@ -129,7 +144,7 @@ export function PortfolioChart({ portfolio }: PortfolioChartProps) {
             </div>
             <div className="space-y-1">
               <div className="text-sm text-muted-foreground">Avg APY</div>
-              <div className="text-2xl font-bold text-green-600">
+              <div className="text-2xl font-bold text-green-600 dark:text-green-400">
                 {formatAPY(avgAPY)}
               </div>
             </div>

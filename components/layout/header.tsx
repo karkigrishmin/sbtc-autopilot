@@ -7,6 +7,7 @@ import { Menu, X } from 'lucide-react';
 import { cn } from '@/lib/utils/cn';
 import { Container } from '@/components/layout/container';
 import { WalletConnectButton } from '@/components/wallet/wallet-connect-button';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 import type { HeaderProps } from '@/lib/types/components';
 
 const navigation = [
@@ -53,8 +54,9 @@ export function Header({ sticky = true, className }: HeaderProps) {
             ))}
           </nav>
 
-          {/* Wallet Button */}
+          {/* Theme Toggle & Wallet Button */}
           <div className="hidden items-center gap-4 md:flex">
+            <ThemeToggle />
             <WalletConnectButton variant="outline" size="sm" />
           </div>
 
@@ -86,11 +88,12 @@ export function Header({ sticky = true, className }: HeaderProps) {
                 {item.name}
               </Link>
             ))}
-            <div className="px-3 pt-4">
+            <div className="flex items-center gap-2 px-3 pt-4">
+              <ThemeToggle />
               <WalletConnectButton
                 variant="outline"
                 size="sm"
-                className="w-full"
+                className="flex-1"
               />
             </div>
           </div>
