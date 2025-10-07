@@ -29,16 +29,21 @@
     --chart-3: 197 37% 24%;
     --chart-4: 43 74% 66%;
     --chart-5: 27 87% 67%;
+
+    /* Custom gradient colors for light theme */
+    --gradient-from: 25 95% 93%;
+    --gradient-via: 288 86% 96%;
+    --gradient-to: 326 77% 97%;
   }
 
   .dark {
-    --background: 222.2 84% 4.9%;
+    --background: 222.2 47% 11%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 222.2 84% 11%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 222.2 47% 11%;
     --popover-foreground: 210 40% 98%;
-    --primary: 24.6 95% 53.1%;
+    --primary: 24.6 95% 63%;
     --primary-foreground: 222.2 47.4% 11.2%;
     --secondary: 217.2 32.6% 17.5%;
     --secondary-foreground: 210 40% 98%;
@@ -46,25 +51,41 @@
     --muted-foreground: 215 20.2% 65.1%;
     --accent: 217.2 32.6% 17.5%;
     --accent-foreground: 210 40% 98%;
-    --destructive: 0 62.8% 30.6%;
+    --destructive: 0 62.8% 50.6%;
     --destructive-foreground: 210 40% 98%;
     --border: 217.2 32.6% 17.5%;
     --input: 217.2 32.6% 17.5%;
-    --ring: 24.6 95% 53.1%;
-    --chart-1: 220 70% 50%;
-    --chart-2: 160 60% 45%;
-    --chart-3: 30 80% 55%;
-    --chart-4: 280 65% 60%;
-    --chart-5: 340 75% 55%;
+    --ring: 24.6 95% 63%;
+    --chart-1: 25 95% 63%;
+    --chart-2: 271 81% 71%;
+    --chart-3: 330 81% 76%;
+    --chart-4: 217 91% 67%;
+    --chart-5: 160 84% 56%;
+
+    /* Custom gradient colors for dark theme */
+    --gradient-from: 222 47% 11%;
+    --gradient-via: 262 83% 18%;
+    --gradient-to: 222 47% 11%;
   }
 }
 
 @layer base {
   * {
     @apply border-border;
+    transition-property: background-color, border-color, color, fill, stroke;
+    transition-timing-function: cubic-bezier(0.4, 0, 0.2, 1);
+    transition-duration: 200ms;
   }
+
   body {
-    @apply bg-background text-foreground;
+    @apply text-foreground;
+    background: linear-gradient(
+      to bottom right,
+      hsl(var(--gradient-from)),
+      hsl(var(--gradient-via)),
+      hsl(var(--gradient-to))
+    );
+    min-height: 100vh;
   }
 
   /* Smooth scrolling */
@@ -74,7 +95,7 @@
 
   /* Custom selection color */
   ::selection {
-    @apply bg-bitcoin-500/20 text-bitcoin-900;
+    @apply bg-bitcoin-500/20 text-bitcoin-900 dark:bg-bitcoin-400/30 dark:text-bitcoin-50;
   }
 
   /* Focus ring styles */

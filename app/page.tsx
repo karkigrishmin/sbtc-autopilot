@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Card, CardContent } from '@/components/ui/card';
+import { ThemeToggle } from '@/components/theme/theme-toggle';
 
 const features = [
   {
@@ -77,6 +78,11 @@ const stats = [
 export default function LandingPage() {
   return (
     <div className="flex min-h-screen flex-col">
+      {/* Theme Toggle - Fixed Position */}
+      <div className="fixed right-6 top-6 z-50">
+        <ThemeToggle />
+      </div>
+
       {/* Hero Section */}
       <section className="relative overflow-hidden bg-gradient-to-br from-orange-50 via-purple-50 to-pink-50 dark:from-orange-950/20 dark:via-purple-950/20 dark:to-pink-950/20">
         {/* Animated Background Elements */}
